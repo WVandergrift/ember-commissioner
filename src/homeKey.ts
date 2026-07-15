@@ -1,4 +1,6 @@
-export const homeKeyOrigin = 'https://courier.systems';
+export const homeKeyOrigin = 'https://emberhome.lighting';
+export const legacyHomeKeyOrigins = ['https://courier.systems'] as const;
+export const homeKeyOrigins = [homeKeyOrigin, ...legacyHomeKeyOrigins] as const;
 
 const tagIdPattern = /^[a-f0-9]{32}$/;
 const tagKeyPattern = /^[A-Za-z0-9_-]{43}$/;
@@ -28,7 +30,7 @@ export function parseHomeKey(input: string): HomeKey {
   } catch {
     throw new Error('Home Key is not a valid URL.');
   }
-  if (url.protocol !== 'https:' || url.origin !== homeKeyOrigin) {
+  if (url.protocol !== 'https:' || !homeKeyOrigins.includes(url.origin as typeof homeKeyOrigins[number])) {
     throw new Error('Home Key has an untrusted origin.');
   }
   const match = url.pathname.match(/^\/ember\/t\/([a-f0-9]{32})$/);

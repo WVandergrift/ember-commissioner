@@ -9,8 +9,10 @@ const key = generateHomeKey(value => {
 
 assert.equal(key.tagId, '00000000000000000000000000000000');
 assert.equal(key.tagKey, 'AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE');
+assert.equal(new URL(key.url).origin, 'https://emberhome.lighting');
 assert.equal(parseHomeKey(key.url).url, key.url);
-assert.throws(() => parseHomeKey(key.url.replace('courier.systems', 'example.com')));
+assert.equal(parseHomeKey(key.url.replace('emberhome.lighting', 'courier.systems')).tagId, key.tagId);
+assert.throws(() => parseHomeKey(key.url.replace('emberhome.lighting', 'example.com')));
 assert.throws(() => parseHomeKey(key.url.replace('&v=1', '&v=2')));
 assert.throws(() => parseHomeKey(`${key.url}&k=${key.tagKey}`));
 

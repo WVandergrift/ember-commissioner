@@ -48,8 +48,9 @@ public class CommissionerNfcPlugin extends Plugin {
         }
         String url = call.getString("url");
         Uri parsed = url == null ? null : Uri.parse(url);
+        String host = parsed == null ? null : parsed.getHost();
         if (parsed == null || !"https".equals(parsed.getScheme())
-            || !"courier.systems".equals(parsed.getHost())
+            || !("emberhome.lighting".equals(host) || "courier.systems".equals(host))
             || parsed.getPath() == null || !parsed.getPath().startsWith("/ember/t/")) {
             call.reject("Home Key URL is invalid.", "nfc_invalid_url");
             return;

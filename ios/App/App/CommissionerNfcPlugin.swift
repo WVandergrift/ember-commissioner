@@ -35,7 +35,7 @@ public class CommissionerNfcPlugin: CAPPlugin, CAPBridgedPlugin, NFCNDEFReaderSe
         guard let url = call.getString("url"),
               let parsed = URL(string: url),
               parsed.scheme == "https",
-              parsed.host == "courier.systems",
+              ["emberhome.lighting", "courier.systems"].contains(parsed.host ?? ""),
               parsed.path.hasPrefix("/ember/t/") else {
             call.reject("Home Key URL is invalid.", "nfc_invalid_url")
             return
