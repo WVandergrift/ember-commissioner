@@ -1,0 +1,11 @@
+appId: systems.courier.embercommissioner
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Commission an NFC sticker"
+- assertVisible: "Generate Home Key"
+- tapOn: "Generate Home Key"
+- assertVisible: "Tag ID"
+- assertVisible: "Tag key"
+- assertVisible: "NDEF URI"
+- assertVisible: "Write and verify sticker"
